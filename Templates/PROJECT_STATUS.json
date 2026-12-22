@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "repository": "MADA_LetterManagement",
+  "projects": [
+    {
+      "projectKey": "LETTER",
+      "currentStage": "",
+      "technicalStatus": "",
+      "lastCompleted": "",
+      "suggestedNextAction": "",
+      "blockers": "",
+      "devVersion": "",
+      "prodVersion": "",
+      "lastDevelopmentUpdate": ""
+    }
+  ]
+}

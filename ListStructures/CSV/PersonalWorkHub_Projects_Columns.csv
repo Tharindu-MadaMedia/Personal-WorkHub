@@ -1,0 +1,22 @@
+﻿DisplayName,InternalName,Type,Required,ReferenceList,ReferenceColumn,Options,DefaultValue,MaxLength,Decimals,Description,TextMode,DateFormat,UserMode,UrlFormat,LCID
+ProjectKey,ProjectKey,Text,Yes,,,,,255,,Stable project identifier; enforce unique values and index,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+Description,Description,Note,No,,,,,,,Project objective and scope,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+ProjectType,ProjectType,Choice,Yes,,,Development;Non-Development,Non-Development,,,Project category,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+Status,Status,Choice,Yes,,,Planned;In Progress;Awaiting Review;On Hold;Blocked;Completed;Cancelled,Planned,,,Overall status maintained by owner,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+Priority,Priority,Choice,Yes,,,Low;Normal;High;Critical,Normal,,,Owner priority,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+TargetDate,TargetDate,DateTime,No,,,,,,,Owner target date,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+NextAction,NextAction,Note,No,,,,,,,Owner planned next action,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+PersonalNotes,PersonalNotes,Note,No,,,,,,,Owner planning notes,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+LastReviewed,LastReviewed,DateTime,No,,,,,,,Last owner review,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+CurrentStage,CurrentStage,Text,No,,,,,255,,Current implementation stage; sync owned,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+TechnicalStatus,TechnicalStatus,Text,No,,,,,255,,Latest technical status; sync owned,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+LastCompleted,LastCompleted,Note,No,,,,,,,Last completed development activity; sync owned,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+SuggestedNextAction,SuggestedNextAction,Note,No,,,,,,,Suggested next development action; sync owned,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+Blockers,Blockers,Note,No,,,,,,,Current technical blockers; sync owned,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+DevVersion,DevVersion,Text,No,,,,,255,,Current development version; sync owned,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+ProdVersion,ProdVersion,Text,No,,,,,255,,Current production version; sync owned,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+LastDevelopmentUpdate,LastDevelopmentUpdate,DateTime,No,,,,,,,Source status update timestamp; sync owned,Plain,DateTime,PeopleOnly,Hyperlink,1033
+RepositoryURL,RepositoryURL,URL,No,,,,,,,Git repository link,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+ChatGPTURL,ChatGPTURL,URL,No,,,,,,,Planning conversation link,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+LocalRepositoryPath,LocalRepositoryPath,Note,No,,,,,,,Local repository path,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+LastSynced,LastSynced,DateTime,No,,,,,,,Last successful synchronization timestamp,Plain,DateTime,PeopleOnly,Hyperlink,1033

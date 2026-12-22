@@ -1,0 +1,27 @@
+<p>MADA Project Hub is a local, read-only consolidation and reporting tool. Each solution owns its development records; the owner controls backlog transitions and report publication.</p>
+
+<h3>Information flow</h3>
+<p><strong>Approved solution repositories</strong> → manual or page-load synchronization → <strong>local consolidated CSV files</strong> → local views and generated reports → optional, separately approved SharePoint publication.</p>
+
+<h3>Sources and ownership</h3>
+<table>
+  <thead><tr><th>Owner</th><th>Information</th><th>How the hub uses it</th></tr></thead>
+  <tbody>
+    <tr><td>Individual solution</td><td>PROJECT_STATUS.json, BACKLOG.csv, TEST_COVERAGE.csv, business functionality inventory, build and release records</td><td>Reads registered, enabled repositories. Missing files are reported as pending onboarding.</td></tr>
+    <tr><td>Project Hub</td><td>Project registry, consolidated CSV files, local report generation and historical import archive</td><td>Refreshes generated copies for local review. The historical legacy backlog is separate from the application-owned backlog.</td></tr>
+    <tr><td>SharePoint</td><td>Published management report snapshots</td><td>Publication is a separate owner-controlled operation. The future report viewer has not been implemented.</td></tr>
+    <tr><td>MADA Knowledge Base</td><td>Consolidated functional and technical documentation</td><td>Remains outside the Project Hub; individual solutions maintain existing feeds where onboarded.</td></tr>
+  </tbody>
+</table>
+
+<h3>Local components</h3>
+<ul>
+  <li><strong>Interface:</strong> Node.js server bound to 127.0.0.1, providing projects, backlog, functionality, testing, build and reporting views.</li>
+  <li><strong>Synchronization:</strong> reads each registered and enabled repository group, validates available sources and writes local consolidated datasets. Refresh is manual and on relevant page loads.</li>
+  <li><strong>Reporting:</strong> produces separate local management, technical and email HTML. Management and email reports do not include the technical build fields.</li>
+  <li><strong>Publication preparation:</strong> a PowerShell script validates a management fragment locally; live SharePoint schema, authentication and publication have not been verified in this implementation.</li>
+</ul>
+
+<h3>Controls and limitations</h3>
+<p>The hub does not maintain application-owned backlog files. Starting work, recording implementation completion and closing a backlog item require the owner's approval in the owning solution. Testing totals use source-provided summary rows rather than adding feature counts. Package creation alone does not prove deployment. Missing inventories or testing files do not mean that no functionality or tests exist.</p>
+<p>Generated management reports are not comprehensive until solutions are onboarded and their evidence is reviewed. Historical build evidence and SharePoint publication remain subject to validation.</p>

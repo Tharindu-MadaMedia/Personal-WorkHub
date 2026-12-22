@@ -1,0 +1,2 @@
+﻿DisplayName,InternalName,Type,Required,ReferenceList,ReferenceColumn,Options,DefaultValue,MaxLength,Decimals,Description,TextMode,DateFormat,UserMode,UrlFormat,LCID
+Project,Project,Lookup,Yes,Projects,Title,,,,,Parent project,Plain,DateOnly,PeopleOnly,Hyperlink,1033

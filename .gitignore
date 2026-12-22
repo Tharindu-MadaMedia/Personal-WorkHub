@@ -1,0 +1,10 @@
+# Local dependencies and editor settings
+node_modules/
+.vscode/
+
+# Generated reports, logs and transient state
+output/
+Logs/
+Data/SyncStatus.json
+Data/*.lock
+Data/.*.tmp

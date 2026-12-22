@@ -1,0 +1,1 @@
+{"name":"mada-project-hub","version":"0.1.0","private":true,"scripts":{"start":"node server.js","sync":"node scripts/sync.js","backlog":"node scripts/backlog.js","report":"node scripts/generate-report.js","test":"node --test"}}

@@ -1,0 +1,6 @@
+﻿DisplayName,InternalName,Type,Required,ReferenceList,ReferenceColumn,Options,DefaultValue,MaxLength,Decimals,Description,TextMode,DateFormat,UserMode,UrlFormat,LCID
+Project,Project,Lookup,Yes,Projects,Title,,,,,Parent project,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+UpdateType,UpdateType,Choice,Yes,,,Progress;Decision;Blocker;Testing;Deployment;General Note,Progress,,,Update category,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+Details,Details,Note,Yes,,,,,,,Update details,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+UpdateDate,UpdateDate,DateTime,Yes,,,,,,,Date and time of update,Plain,DateTime,PeopleOnly,Hyperlink,1033
+UpdateSource,UpdateSource,Choice,Yes,,,Manual;Codex,Manual,,,Origin of update,Plain,DateOnly,PeopleOnly,Hyperlink,1033

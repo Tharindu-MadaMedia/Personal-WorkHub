@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "siteUrl": "https://mmediadxb.sharepoint.com/sites/Personal-WorkHub",
+  "projectsList": "Projects",
+  "updatesList": "Projects-Updates",
+  "clientId": "",
+  "projects": [
+    {
+      "projectKey": "COMMON",
+      "enabled": true,
+      "repository": "MADA_Common",
+      "repositoryPath": "D:\\Development\\SPFx\\MADA_Common"
+    },
+    {
+      "projectKey": "DOCMGT",
+      "enabled": false,
+      "repository": "",
+      "repositoryPath": ""
+    },
+    {
+      "projectKey": "LETTER",
+      "enabled": true,
+      "repository": "MADA_LetterManagement",
+      "repositoryPath": "D:\\Development\\SPFx\\MADA_LetterManagement"
+    },
+    {
+      "projectKey": "TESTING",
+      "enabled": true,
+      "repository": "MADA_AutomatedTesting",
+      "repositoryPath": "D:\\Development\\SPFx\\MADA_AutomatedTesting"
+    },
+    {
+      "projectKey": "REMINDER",
+      "enabled": false,
+      "repository": "",
+      "repositoryPath": ""
+    },
+    {
+      "projectKey": "SEARCH",
+      "enabled": true,
+      "repository": "",
+      "repositoryPath": ""
+    },
+    {
+      "projectKey": "DOCTAG",
+      "enabled": false,
+      "repository": "",
+      "repositoryPath": ""
+    },
+    {
+      "projectKey": "ACTION",
+      "enabled": true,
+      "repository": "MADA_WorkDashboard",
+      "repositoryPath": "D:\\Development\\SPFx\\MADA_WorkDashboard"
+    },
+    {
+      "projectKey": "KB",
+      "enabled": false,
+      "repository": "MADA_KnowledgeBase",
+      "repositoryPath": "D:\\Development\\SPFx\\MADA_KnowledgeBase"
+    },
+    {
+      "projectKey": "PORTFOLIO",
+      "enabled": false,
+      "repository": "MADA_InvestorPortfolio",
+      "repositoryPath": "D:\\Development\\SPFx\\MADA_InvestorPortfolio"
+    },
+    {
+      "projectKey": "ROADWORKS",
+      "enabled": true,
+      "repository": "MADA_WorkDashboard",
+      "repositoryPath": "D:\\Development\\SPFx\\MADA_WorkDashboard"
+    },
+    {
+      "projectKey": "WORKDASH",
+      "enabled": true,
+      "repository": "MADA_WorkDashboard",
+      "repositoryPath": "D:\\Development\\SPFx\\MADA_WorkDashboard"
+    },
+    {
+      "projectKey": "CONTRACT",
+      "enabled": false,
+      "repository": "",
+      "repositoryPath": ""
+    }
+  ]
+}

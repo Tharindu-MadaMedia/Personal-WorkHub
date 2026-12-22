@@ -1,0 +1,8 @@
+﻿DisplayName,InternalName,Type,Required,ReferenceList,ReferenceColumn,Options,DefaultValue,MaxLength,Decimals,Description,TextMode,DateFormat,UserMode,UrlFormat,LCID
+Project,Project,Lookup,Yes,Projects,Title,,,,,Parent project,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+Description,Description,Note,No,,,,,,,Task details,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+Status,Status,Choice,Yes,,,Not Started;In Progress;Awaiting Review;Blocked;Completed;Cancelled,Not Started,,,Task lifecycle,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+Priority,Priority,Choice,Yes,,,Low;Normal;High;Critical,Normal,,,Task priority,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+DueDate,DueDate,DateTime,No,,,,,,,Task due date,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+TodaysFocus,TodaysFocus,Boolean,No,,,,0,,,Include in today focus,Plain,DateOnly,PeopleOnly,Hyperlink,1033
+CompletedDate,CompletedDate,DateTime,No,,,,,,,Actual completion date,Plain,DateOnly,PeopleOnly,Hyperlink,1033
