@@ -4,7 +4,7 @@
 "LETTER","MADA_LetterManagement","Letter Management","D:\Development\SPFx\MADA_LetterManagement","true","Company letter tracking, assignment, approvals and responses.","Historical initial import snapshot"
 "TESTING","MADA_AutomatedTesting","Automated Testing","D:\Development\SPFx\MADA_AutomatedTesting","true","Independent automated testing of MADA applications.","Historical initial import snapshot"
 "REMINDER","REMINDER","Reminder Workflow","","false","Consolidated reminders for outstanding activities.","Historical initial import snapshot"
-"SEARCH","SEARCH","Global Search","","true","Central search across MADA documents and communications.","Historical initial import snapshot"
+"SEARCH","MADA_CentralSearch","Global Search","D:\Development\SPFx\MADA_CentralSearch","true","Central search across MADA documents and communications.","Historical initial import snapshot"
 "DOCTAG","DOCTAG","Document Tagging","","false","Investor metadata tagging for migrated documents.","Historical initial import snapshot"
 "ACTION","MADA_WorkDashboard","Action Tracker","D:\Development\SPFx\MADA_WorkDashboard","true","Track actions, assignments and approvals outside letter management.","Historical initial import snapshot"
 "KB","MADA_KnowledgeBase","Knowledge Base","D:\Development\SPFx\MADA_KnowledgeBase","false","Central business and technical knowledge base.","Historical initial import snapshot"

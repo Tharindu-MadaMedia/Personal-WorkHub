@@ -13,12 +13,12 @@ test('reports filter dates and escape business content without exposing technica
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hub-report-')),out=path.join(dir,'out');
   try {
     const fields='Solution,Application,FeatureID,ParentFeatureID,Level,MainFunction,SubFunction,BusinessDescription,BusinessBenefit,Status,CompletedDate,DeploymentStatus,ProductionDate,TargetDate,DisplayOrder,EvidenceReference'.split(',');
-    csv.write(path.join(dir,'BusinessFunctions.csv'),fields,[{Solution:'Fixture',MainFunction:'Main',BusinessDescription:'<script>danger</script>',CompletedDate:'2026-04-01',EvidenceReference:'SECRET-PATH'}, {Solution:'Fixture',BusinessDescription:'out-of-range',CompletedDate:'2025-01-01'}]);
+    csv.write(path.join(dir,'BusinessFunctions.csv'),fields,[{Solution:'Fixture',Application:'A',FeatureID:'M',Level:'1',MainFunction:'Main',Status:'Completed'}, {Solution:'Fixture',Application:'A',FeatureID:'F1',ParentFeatureID:'M',Level:'2',MainFunction:'Main',BusinessDescription:'<script>danger</script>',Status:'Completed',CompletedDate:'2026-04-01',EvidenceReference:'SECRET-PATH'}, {Solution:'Fixture',Application:'A',FeatureID:'F2',ParentFeatureID:'M',Level:'2',MainFunction:'Main',BusinessDescription:'out-of-range',Status:'Completed',CompletedDate:'2025-01-01'}]);
     csv.write(path.join(dir,'Projects.csv'),['ProjectID','Solution'],[{ProjectID:'X',Solution:'Fixture'}]);
     csv.write(path.join(dir,'Backlog.csv'),['ID','Solution'],[]);
     csv.write(path.join(dir,'BuildHistory.csv'),['Solution','Version','PackagePath'],[{Solution:'Fixture',Version:'SECRET-VERSION',PackagePath:'SECRET-PATH'}]);
     csv.write(path.join(dir,'TestCoverage.csv'),['Solution','Application','FeatureID','TestType','TestCasesBuilt','EvidenceReference'],[{Solution:'Fixture',Application:'A',FeatureID:'F',TestType:'Unit',TestCasesBuilt:'0',EvidenceReference:'SECRET-TEST-EVIDENCE'}]);
-    const run=cp.spawnSync(process.execPath,[path.resolve(__dirname,'../Scripts/generate-report.js'),'--solution','X','--from','2026-01-01','--to','2026-12-31'],{env:{...process.env,MADA_PROJECT_HUB_DATA:dir,MADA_PROJECT_HUB_OUTPUT:out},encoding:'utf8'});
+    const run=cp.spawnSync(process.execPath,[path.resolve(__dirname,'../Scripts/generate-report.js'),'--type','periodic','--solution','X','--from','2026-01-01','--to','2026-12-31'],{env:{...process.env,MADA_PROJECT_HUB_DATA:dir,MADA_PROJECT_HUB_OUTPUT:out},encoding:'utf8'});
     assert.equal(run.status,0,run.stderr);
     for(const name of ['ManagementReport.html','EmailReport.html']){const html=fs.readFileSync(path.join(out,name),'utf8');assert.match(html,/&lt;script&gt;/);assert.doesNotMatch(html,/<script>|SECRET-PATH|SECRET-VERSION|SECRET-TEST-EVIDENCE|out-of-range/);}
     assert.match(fs.readFileSync(path.join(out,'TechnicalReport.html'),'utf8'),/SECRET-VERSION/);
@@ -29,7 +29,7 @@ test('pipeline report includes undated in-progress capabilities and excludes dat
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'hub-pipeline-')),out=path.join(dir,'out');
   try{
     const fields='Solution,Application,FeatureID,ParentFeatureID,Level,MainFunction,SubFunction,BusinessDescription,BusinessBenefit,Status,CompletedDate,DeploymentStatus,ProductionDate,TargetDate,DisplayOrder,EvidenceReference'.split(',');
-    csv.write(path.join(dir,'BusinessFunctions.csv'),fields,[{Solution:'S',BusinessDescription:'Active capability',Status:'In Progress'},{Solution:'S',BusinessDescription:'Finished capability',Status:'Completed',CompletedDate:'2026-01-10'}]);
+    csv.write(path.join(dir,'BusinessFunctions.csv'),fields,[{Solution:'S',Application:'A',FeatureID:'M',Level:'1',MainFunction:'Main',Status:'Completed'},{Solution:'S',Application:'A',FeatureID:'F1',ParentFeatureID:'M',Level:'2',MainFunction:'Main',BusinessDescription:'Active capability',Status:'In Progress'},{Solution:'S',Application:'A',FeatureID:'F2',ParentFeatureID:'M',Level:'2',MainFunction:'Main',BusinessDescription:'Finished capability',Status:'Completed',CompletedDate:'2026-01-10'}]);
     csv.write(path.join(dir,'Projects.csv'),['ProjectID','Solution'],[{ProjectID:'X',Solution:'S'}]);
     csv.write(path.join(dir,'Backlog.csv'),['ID','Solution'],[]);csv.write(path.join(dir,'BuildHistory.csv'),['Solution'],[]);
     const r=cp.spawnSync(process.execPath,[path.resolve(__dirname,'../Scripts/generate-report.js'),'--type','pipeline','--from','2026-01-01','--to','2026-12-31'],{env:{...process.env,MADA_PROJECT_HUB_DATA:dir,MADA_PROJECT_HUB_OUTPUT:out},encoding:'utf8'});

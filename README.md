@@ -4,6 +4,8 @@ Start the read-only local interface with `npm start`, then open http://127.0.0.1
 
 The backlog, business functionality register and testing statistics are read-only consolidations of application-owned files. Maintain each solution's root `BACKLOG.csv` and `TEST_COVERAGE.csv` within that solution; the hub's previous backlog writer is retired. Testing totals use source-provided deduplicated summary rows and are never derived by adding functionality counts. Imported historical tasks are preserved in `Data/LegacyBacklog.csv` and can be viewed separately on the Backlog page. Business inventory and testing coverage are incomplete. Build manifest deployment statements can be superseded; verify source evidence. Reports are not comprehensive. See `IMPLEMENTATION_PROGRESS.md` for pilot limitations and `Docs/MANAGEMENT_REPORTS_SHAREPOINT.md` for publication preparation. `Scripts/Publish-Report.ps1 -ValidateOnly` performs local validation without connecting. Select report type, project, application and dates on the Reports page; the Home page has a manual refresh action.
 
+Reports support multiple application selections, summary or detailed hierarchy and an Include Charts option. For example, `npm run report -- --type overall --application LETTER` generates the local Letter Management reports; `--type periodic --from 2026-01-01 --to 2026-12-31` selects dated achievements. Add `--charts no` or `--detail summary` to adjust the output. Application-owned source records are not changed.
+
 ## Legacy SharePoint synchronization pilot
 
 Extract the ZIP contents directly into:

@@ -23,7 +23,7 @@ function scan(base, solution) {
     let notes=''; const notesFile=path.join(base,path.dirname(relative),'ReleaseNotes.md');
     if(fs.existsSync(notesFile)) { try {notes=fs.readFileSync(within(base,notesFile),'utf8');} catch(e){warnings.push(`${relative}: release notes unavailable: ${e.message}`);} }
     const changes=(typeof m.changesIncluded==='string'?m.changesIncluded:'') || notes.slice(0,12000);
-    const ids=[...new Set((changes.match(/\bBL-\d{5,}\b/g)||[]))].join(', ');
+    const ids=[...new Set((changes.match(/\b(?:[A-Z0-9]+-)?BL-\d{5,}\b/g)||[]))].join(', ');
     rows.push({BuildID:'BUILD-'+id,Solution:solution,Environment:environment,Version:version,BuildDate:buildDate,PackageName:m.packageFileName||'',PackagePath:packagePath,GitCommit:m.gitCommitHash||'',BuildStatus:m.buildStatus||'Unknown',IncludedBacklogIDs:ids,ChangesIncluded:changes,CommonVersion:m.commonPackageVersion||'',DeploymentStatus:m.deploymentStatus||'Unknown',DeploymentDate:m.deploymentDate||'',Remarks:`Source: ${relative}. ${validation} ${m.gitWorkingTree||m.sourceState||m.source||''} Deployment status is from this manifest and may be superseded by later evidence.`.trim()});
   }
   for (const [folder,environment] of [['development','DEV'],['production','PROD']]) {

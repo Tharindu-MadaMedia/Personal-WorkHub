@@ -1,27 +1,28 @@
-<p>MADA Project Hub is a local, read-only consolidation and reporting tool. Each solution owns its development records; the owner controls backlog transitions and report publication.</p>
+<section class="architecture" aria-label="MADA Project Hub architecture">
+  <div class="architecture-heading"><div><span class="architecture-kicker">MADA PROJECT HUB</span><h3>From solution evidence to management insight</h3><p>Application-owned information, consolidated locally and shared under owner control.</p></div><span class="architecture-badge">LOCAL · READ-ONLY CONSOLIDATION</span></div>
+  <div class="diagram-wrap">
+    <svg class="architecture-diagram" viewBox="0 0 1440 860" role="img" aria-labelledby="diagram-title diagram-desc" xmlns="http://www.w3.org/2000/svg">
+      <title id="diagram-title">MADA Project Hub architecture</title>
+      <desc id="diagram-desc">Five connected layers show the MADA application ecosystem, application-owned sources, read-only consolidation, the Project Hub and reporting outputs. The Knowledge Base is a separate documentation integration. SharePoint publication and its viewer are pending validation.</desc>
+      <defs><marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#508995"/></marker></defs>
+      <rect x="2" y="2" width="1436" height="856" rx="18" fill="#f5f8f8" stroke="#dce8e8" stroke-width="2"/>
 
-<h3>Information flow</h3>
-<p><strong>Approved solution repositories</strong> → manual or page-load synchronization → <strong>local consolidated CSV files</strong> → local views and generated reports → optional, separately approved SharePoint publication.</p>
+      <g class="layer"><rect x="26" y="24" width="1388" height="132" rx="12" fill="#e9f3f2" stroke="#c7dfdc"/><text x="54" y="62" class="step">01 / ECOSYSTEM</text><text x="54" y="96" class="layer-title">MADA applications</text><text x="54" y="124" class="layer-caption">Registered solutions</text><rect x="355" y="46" width="1024" height="88" rx="8" class="component"/><text x="384" y="81" class="component-title">Approved MADA solutions &amp; applications</text><text x="384" y="110" class="component-note">Application repositories · multiple applications may share one solution</text></g>
+      <path d="M 850 156 L 850 172" class="flow"/>
 
-<h3>Sources and ownership</h3>
-<table>
-  <thead><tr><th>Owner</th><th>Information</th><th>How the hub uses it</th></tr></thead>
-  <tbody>
-    <tr><td>Individual solution</td><td>PROJECT_STATUS.json, BACKLOG.csv, TEST_COVERAGE.csv, business functionality inventory, build and release records</td><td>Reads registered, enabled repositories. Missing files are reported as pending onboarding.</td></tr>
-    <tr><td>Project Hub</td><td>Project registry, consolidated CSV files, local report generation and historical import archive</td><td>Refreshes generated copies for local review. The historical legacy backlog is separate from the application-owned backlog.</td></tr>
-    <tr><td>SharePoint</td><td>Published management report snapshots</td><td>Publication is a separate owner-controlled operation. The future report viewer has not been implemented.</td></tr>
-    <tr><td>MADA Knowledge Base</td><td>Consolidated functional and technical documentation</td><td>Remains outside the Project Hub; individual solutions maintain existing feeds where onboarded.</td></tr>
-  </tbody>
-</table>
+      <g class="layer"><rect x="26" y="176" width="1388" height="132" rx="12" fill="#ffffff" stroke="#d7e4e4"/><text x="54" y="214" class="step">02 / OWNERSHIP</text><text x="54" y="248" class="layer-title">Reporting sources</text><text x="54" y="276" class="layer-caption">Maintained by each solution</text><rect x="355" y="194" width="775" height="96" rx="8" class="component"/><text x="379" y="226" class="component-title">Application-owned evidence</text><text x="379" y="252" class="component-note">Project status · Business inventory · Backlog</text><text x="379" y="276" class="component-note">Testing coverage · Build &amp; release history</text><rect x="1148" y="194" width="231" height="96" rx="8" fill="#f5f1e8" stroke="#dacbaf" stroke-width="1.5"/><text x="1168" y="228" class="component-title">Knowledge Base</text><text x="1168" y="254" class="component-note">Separate documentation</text><text x="1168" y="276" class="component-note">integration</text></g>
+      <path d="M 850 308 L 850 324" class="flow"/>
 
-<h3>Local components</h3>
-<ul>
-  <li><strong>Interface:</strong> Node.js server bound to 127.0.0.1, providing projects, backlog, functionality, testing, build and reporting views.</li>
-  <li><strong>Synchronization:</strong> reads each registered and enabled repository group, validates available sources and writes local consolidated datasets. Refresh is manual and on relevant page loads.</li>
-  <li><strong>Reporting:</strong> produces separate local management, technical and email HTML. Management and email reports do not include the technical build fields.</li>
-  <li><strong>Publication preparation:</strong> a PowerShell script validates a management fragment locally; live SharePoint schema, authentication and publication have not been verified in this implementation.</li>
-</ul>
+      <g class="layer"><rect x="26" y="328" width="1388" height="132" rx="12" fill="#e9f3f2" stroke="#c7dfdc"/><text x="54" y="366" class="step">03 / CONSOLIDATION</text><text x="54" y="400" class="layer-title">Read-only refresh</text><text x="54" y="428" class="layer-caption">Local CSV datasets</text><rect x="355" y="350" width="1024" height="88" rx="8" class="component"/><text x="384" y="385" class="component-title">Validate and consolidate registered sources</text><text x="384" y="414" class="component-note">Automatic refresh on relevant page loads · Manual synchronization</text></g>
+      <path d="M 850 460 L 850 476" class="flow"/>
 
-<h3>Controls and limitations</h3>
-<p>The hub does not maintain application-owned backlog files. Starting work, recording implementation completion and closing a backlog item require the owner's approval in the owning solution. Testing totals use source-provided summary rows rather than adding feature counts. Package creation alone does not prove deployment. Missing inventories or testing files do not mean that no functionality or tests exist.</p>
-<p>Generated management reports are not comprehensive until solutions are onboarded and their evidence is reviewed. Historical build evidence and SharePoint publication remain subject to validation.</p>
+      <g class="layer"><rect x="26" y="480" width="1388" height="132" rx="12" fill="#ffffff" stroke="#d7e4e4"/><text x="54" y="518" class="step">04 / PROJECT HUB</text><text x="54" y="552" class="layer-title">Local review</text><text x="54" y="580" class="layer-caption">Owner's localhost interface</text><rect x="355" y="502" width="1024" height="88" rx="8" fill="#075c6d"/><text x="384" y="537" class="hub-title">MADA Project Hub</text><text x="384" y="566" class="hub-note">Projects · Business functionality · Backlog · Builds · Testing · Reporting</text></g>
+      <path d="M 850 612 L 850 628" class="flow"/>
+
+      <g class="layer"><rect x="26" y="632" width="1388" height="155" rx="12" fill="#e9f3f2" stroke="#c7dfdc"/><text x="54" y="670" class="step">05 / OUTPUTS</text><text x="54" y="704" class="layer-title">Reporting</text><text x="54" y="732" class="layer-caption">Owner-controlled sharing</text><rect x="355" y="652" width="326" height="113" rx="8" class="component"/><text x="376" y="686" class="component-title">Private technical</text><text x="376" y="713" class="component-note">Local reports for the owner</text><rect x="697" y="652" width="338" height="113" rx="8" class="component"/><text x="718" y="686" class="component-title">SharePoint management</text><text x="718" y="713" class="component-note">Publication &amp; viewer</text><text x="718" y="740" class="pending-note">PENDING VALIDATION</text><rect x="1051" y="652" width="328" height="113" rx="8" class="component"/><text x="1072" y="686" class="component-title">Outlook-compatible</text><text x="1072" y="713" class="component-note">Email HTML · sent manually</text></g>
+      <text x="54" y="824" class="footer-note">Missing sources remain pending onboarding. Package generation does not confirm deployment.</text>
+    </svg>
+  </div>
+  <!-- LIVE_OVERVIEW -->
+  <p class="architecture-footnote">The Knowledge Base remains a separate documentation integration. Management publication requires explicit owner approval; the SharePoint viewer is a future component.</p>
+</section>

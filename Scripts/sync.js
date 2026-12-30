@@ -12,12 +12,14 @@ const projects = csv.read(path.join(data, 'Projects.csv'));
 const backlogFile=path.join(data,'Backlog.csv');
 const oldBacklog=csv.read(backlogFile);
 if(oldBacklog.some(r=>Object.hasOwn(r,'ID'))&&!fs.existsSync(path.join(data,'LegacyBacklog.csv'))) throw Error('Archive the existing central backlog as LegacyBacklog.csv before synchronization.');
-const groups = new Map();
-for (const p of projects) if (p.Enabled === 'true' && p.RepositoryPath && p.ProjectID !== 'TESTING') {
+const groups = new Map(), skipped=[];
+for (const p of projects) {
+  if(p.Enabled!=='true') {skipped.push(`${p.ProjectID}: skipped (disabled)`);continue;}
+  if(!p.RepositoryPath) {skipped.push(`${p.ProjectID}: skipped (no repository path configured)`);continue;}
   const key = path.resolve(p.RepositoryPath).toLowerCase();
   if (!groups.has(key)) groups.set(key, []); groups.get(key).push(p);
 }
-const statuses = {}, results = [], consolidated = [], buildRows=[], backlogRows=[], testingRows=[], coverage={};
+const statuses = {}, results = [...skipped], consolidated = [], buildRows=[], backlogRows=[], testingRows=[], coverage={};
 const oldBuilds=csv.read(path.join(data,'BuildHistory.csv'));
 function checked(base, relative) {
   const source = path.join(base, relative);
@@ -51,14 +53,27 @@ for (const entries of groups.values()) {
   }
   try {
     if (fs.realpathSync(base).toLowerCase() !== path.resolve(base).toLowerCase()) throw new Error('Repository path resolves through a link');
-    const file=checked(base,'BACKLOG.csv'), rows=appBacklog.validate(fs.readFileSync(file,'utf8'),entries,solution);
+    const file=checked(base,'BACKLOG.csv'), rows=appBacklog.validate(fs.readFileSync(file,'utf8'),entries,solution,consolidated.filter(r=>r.Solution===solution));
     backlogRows.push(...rows);coverage[solution].backlog='Available';results.push(`${solution}: ${rows.length} backlog items`);
   } catch(e) {if(e.code!=='ENOENT')coverage[solution].backlog='Invalid or unavailable';results.push(`${solution}: backlog ${coverage[solution].backlog} (${e.message})`);}
   try {
     if(fs.realpathSync(base).toLowerCase()!==path.resolve(base).toLowerCase())throw Error('Repository path resolves through a link');
     const file=checked(base,'TEST_COVERAGE.csv');
-    const result=testing.validate(fs.readFileSync(file,'utf8'),solution,consolidated.filter(r=>r.Solution===solution),coverage[solution].inventory==='Available');
-    testingRows.push(...result.rows);coverage[solution].testing='Available';results.push(`${solution}: ${result.rows.length} testing rows`);results.push(...result.warnings.map(w=>`${solution}: ${w}`));
+    const raw=fs.readFileSync(file,'utf8'), features=consolidated.filter(r=>r.Solution===solution), inventoryAvailable=coverage[solution].inventory==='Available';
+    let result, rejected=[];
+    try { result=testing.validate(raw,solution,features,inventoryAvailable); }
+    catch(e) {
+      if(!/^(Unknown feature\/application|Unknown application) /.test(e.message)) throw e;
+      // Keep the contract strict. Retain independently valid rows and report unresolved cross-application references.
+      testing.validate(csv.encode(testing.fields,[]),solution,features,inventoryAvailable);
+      const valid=[];
+      for(const row of csv.parse(raw)) {
+        try { testing.validate(csv.encode(testing.fields,[row]),solution,features,inventoryAvailable); valid.push(row); }
+        catch(error) { if(!/^(Unknown feature\/application|Unknown application) /.test(error.message)) throw error; rejected.push(`${row.Application||'(solution)'} / ${row.FeatureID||'(summary)'}: ${error.message}`); }
+      }
+      result=testing.validate(csv.encode(testing.fields,valid),solution,features,inventoryAvailable);
+    }
+    testingRows.push(...result.rows);coverage[solution].testing=rejected.length?'Partial: validation errors':'Available';results.push(`${solution}: ${result.rows.length} testing rows${rejected.length?`; ${rejected.length} rejected`:''}`);results.push(...rejected.map(w=>`${solution}: testing row rejected: ${w}`));results.push(...result.warnings.map(w=>`${solution}: ${w}`));
   } catch(e) {if(e.code!=='ENOENT')coverage[solution].testing='Invalid or unavailable';results.push(`${solution}: testing ${coverage[solution].testing} (${e.message})`);}
 }
 const processed = new Set([...groups.values()].map(x=>x[0].Solution));
